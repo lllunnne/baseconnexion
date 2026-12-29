@@ -1,0 +1,110 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">MON APPLICATION</div>
+
+        <h3>Menu principal</h3>
+
+        <a href="#" class="active">Accueil</a>
+
+        <a href="#">Onglet 2</a>
+
+        <a href="#">Onglet 3</a>
+
+        <a href="#">Onglet 4</a>
+
+        <div class="logout">
+            <a href="{% url 'deconnexion' %}">
+                Déconnexion
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- BARRE SUPERIEURE -->
+        <header class="topbar">
+
+            <h2>Tableau de bord</h2>
+
+            <span>Espace utilisateur</span>
+
+        </header>
+
+
+        <!-- MESSAGE DE BIENVENUE -->
+        <section class="welcome">
+
+            <h1>Bienvenue sur votre espace !</h1>
+
+            <p>
+                Nous sommes heureux de vous retrouver.
+                Sélectionnez une rubrique dans le menu
+                pour accéder aux différentes fonctionnalités
+                de votre application.
+            </p>
+
+        </section>
+
+
+        <!-- MESSAGES DJANGO -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p class="message {{ message.tags }}">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+
+        <!-- QUATRE ONGLETS -->
+        <section class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <h3>Onglet 1</h3>
+                <p>Accédez à la première rubrique de votre application.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Onglet 2</h3>
+                <p>Accédez à la deuxième rubrique de votre application.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Onglet 3</h3>
+                <p>Accédez à la troisième rubrique de votre application.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Onglet 4</h3>
+                <p>Accédez à la quatrième rubrique de votre application.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

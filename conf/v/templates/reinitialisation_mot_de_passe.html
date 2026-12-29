@@ -1,0 +1,88 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réinitialisation du mot de passe</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="page-auth">
+
+    <div class="auth-card">
+
+        <div class="logo">MON APPLICATION</div>
+
+        <h1>Nouveau mot de passe</h1>
+
+        <p class="subtitle">
+            Renseignez votre nom d'utilisateur et choisissez
+            un nouveau mot de passe.
+        </p>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p class="message {{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="champ">
+                <label for="username">Nom d'utilisateur</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Votre nom d'utilisateur"
+                    required
+                >
+            </div>
+
+            <div class="champ">
+                <label for="password">Nouveau mot de passe</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Votre nouveau mot de passe"
+                    required
+                >
+            </div>
+
+            <div class="champ">
+                <label for="confirmation">Confirmer le mot de passe</label>
+                <input
+                    type="password"
+                    id="confirmation"
+                    name="confirmation"
+                    placeholder="Confirmez votre mot de passe"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Réinitialiser le mot de passe
+            </button>
+
+        </form>
+
+        <div class="auth-links">
+            <a href="{% url 'connexion' %}">
+                Retour à la connexion
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

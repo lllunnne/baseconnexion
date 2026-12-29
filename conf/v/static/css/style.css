@@ -1,0 +1,278 @@
+
+/* CONFIGURATION GENERALE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #263449;
+}
+
+/* PAGE DE CONNEXION ET FORMULAIRES */
+.page-auth {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: #f4f7fb;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(20, 45, 80, 0.08);
+}
+
+.logo {
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    color: #173b68;
+    margin-bottom: 30px;
+}
+
+.auth-card h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #7b8797;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.champ {
+    margin-bottom: 20px;
+}
+
+.champ label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.champ input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce3ec;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+}
+
+.champ input:focus {
+    border-color: #2765a5;
+    box-shadow: 0 0 0 3px rgba(39, 101, 165, 0.10);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: #173b68;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #24588d;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.auth-links a {
+    color: #2765a5;
+    text-decoration: none;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+/* MESSAGES DJANGO */
+.messages {
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.message.success {
+    background: #e7f7ed;
+    color: #187440;
+}
+
+.message.error {
+    background: #fdecec;
+    color: #b42318;
+}
+
+/* PAGE D'ACCUEIL */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #173b68;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar .logo {
+    color: white;
+    text-align: left;
+    margin-bottom: 45px;
+}
+
+.sidebar h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #b8cbe0;
+    margin: 15px 10px;
+}
+
+.sidebar a {
+    display: block;
+    color: #e7eff8;
+    text-decoration: none;
+    padding: 14px 12px;
+    border-radius: 7px;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2c5684;
+    color: white;
+}
+
+.logout {
+    margin-top: auto;
+}
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 15px rgba(20, 45, 80, 0.04);
+}
+
+.topbar h2 {
+    font-size: 20px;
+}
+
+.welcome {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    color: #173b68;
+    margin-bottom: 12px;
+    font-size: 27px;
+}
+
+.welcome p {
+    color: #7b8797;
+    line-height: 1.7;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #edf0f5;
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(20, 45, 80, 0.07);
+}
+
+.dashboard-card h3 {
+    color: #173b68;
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    color: #7b8797;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 750px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+}
